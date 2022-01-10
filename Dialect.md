@@ -7,7 +7,8 @@ This page reports a non exhaustive list of differences in the SQL language on so
 
 ## Date & Time
 
-PostgreSQL always output timestamp in the PostgreSQL server current time zone.
+PostgreSQL always output timestamps in the PostgreSQL server current time zone.
+On MySQL, only the `TIMESTAMP` type will follow this behavir.
 
 # Query language (SELECT etc.)
 

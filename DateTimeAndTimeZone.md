@@ -1,10 +1,13 @@
+Date, time and time zone handling
+=======================================
+
 # Terminology
 
 * A "timestamp column" is a table column with a Date/Time affinity. 
 	Ex: `DATE`, `TIME`, `DATETIME`
 * A timestamp string is a literal representation of a date
 
-# Serialization
+# Serialization behavior
 
 * A value inserted to a timestamp column without time zone support will be translated
 	to a timestamp string without time zone part
@@ -14,7 +17,20 @@
 * A value inserted to a timestamp column with time zone support will be 
 	to a timestamp string with time zone specifier
 
-# Deserialization
+# Deserialization behavior
 
 * All timestamp-like column value will be unserialized as `DateTimeInterface` object
 * `DateTimeInterface` instance time zone will be set tue PHP default time zone
+
+# Notes
+## SQLite
+
+SQLite does not have a real `DATETIME`-like type but have several time manipulation function
+that works with ISO 8601 timestamps. 
+
+`ns-php-sql` assumes that all entry without explicit time zone are UTC-related.
+
+## MySQL
+
+MySQL does not have any type that supports a time zone specifier.
+
